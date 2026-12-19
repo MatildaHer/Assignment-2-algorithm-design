@@ -44,6 +44,18 @@ The dataset was cleaned before use (missing values, misspelt artist names, attri
 - **Data format:** CSV
 - **Credit:** Syed Ali Taqi
 
+## Preliminary Findings
+
+The number of songs that fit each venue in the cleaned dataset:
+
+| Venue | Matching songs |
+|---|---|
+| Family | 33 |
+| Gym | 19 |
+| Café | 32 |
+| Study | 17 |
+| Store | 26 |
+
 ## Algorithm Set-Up + Methodology
 
 ### Lines 1–5: Intro

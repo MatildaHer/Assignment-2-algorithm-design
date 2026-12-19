@@ -44,17 +44,6 @@ The dataset was cleaned before use (missing values, misspelt artist names, attri
 - **Data format:** CSV
 - **Credit:** Syed Ali Taqi
 
-## Preliminary Findings
-
-The number of songs that fit each venue in the cleaned dataset:
-
-| Venue | Matching songs |
-|---|---|
-| Family | 33 |
-| Gym | 19 |
-| Café | 32 |
-| Study | 17 |
-| Store | 26 |
 
 ## Algorithm Set-Up + Methodology
 
@@ -77,6 +66,16 @@ Every song is tested against the rule for the chosen venue. Songs that fit are a
 | Café | bpm 80–115, valence ≥ 0.5 |
 | Study | not explicit, bpm < 110, energy < 0.5, acousticness > 0.2 |
 | Store | not explicit, alltime_rank ≤ 30 |
+
+The number of songs that fit each venue in the cleaned dataset:
+
+| Venue | Matching songs |
+|---|---|
+| Family | 33 |
+| Gym | 19 |
+| Café | 32 |
+| Study | 17 |
+| Store | 26 |
 
 ### Line 31: Sorting
 

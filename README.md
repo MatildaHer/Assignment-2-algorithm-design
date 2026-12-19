@@ -4,6 +4,11 @@
 
 **Project Type:** Music dataset analysis and rule-based playlist generation
 
+**Project Group Number:** 9
+
+**Group Members:** Carmen-Mihaela and Matilda
+
+
 This project explores how audio features can be used to select songs that suit different venues. We used a dataset of the 100 most-streamed songs on Spotify as of 2025 to develop a rule-based algorithm that builds a playlist for five venue types:
 
 - Family

@@ -1,10 +1,78 @@
-# Datalogical Thinking Project Template
-This GitHub template was designed to help students of the [*Datalogical Thinking*](https://www.hb.se/globalassets/global/international-office/kursplaner-ischool/ht23_datalogical-thinking-c3mdt1.pdf) course get started with their group project work. 
+# Overview
 
-## About the Assignment
-For this assignments, students work together in a group to curate 
-a dataset, and use pseudocode to design an algorithm to process that dataset in a meaningful way. Students are asked to publish their dataset and algorithm on GitHub, alongside a simple website with some basic information on their project, dataset, and algorithm -- to be hosted using GitHub Pages. Students can use this template as a starting point to organize their GitHub repositories.
+**Title:** Playlist Generator for Commercial Venues
 
-## About the Course
-*Datalogical Thinking* is a course taught at the [University of Borås](https://www.hb.se) (Sweden), as part of the [MA in Information Science: Digital Environments](https://www.hb.se/en/international-student/program/programmes/masters-programme-in-information-science-digital-environments/). The course, in its current form, was designed by Wout Dillen, and taught for the first time in the autumn of 2023, with the help of his colleagues David Gunnarson Lorentzen, Kayvan Yousefi Mojir, Elisa Tattersall Wallin, and Anton Carlander Borgström.
+**Project Type:** Music dataset analysis and rule-based playlist generation
 
+This project explores how audio features can be used to select songs that suit different venues. We used a dataset of the 100 most-streamed songs on Spotify as of 2025 to develop a rule-based algorithm that builds a playlist for five venue types:
+
+- Family
+- Gym
+- Café
+- Study
+- Store
+
+The main objective is to create an algorithm that maps a method for how tempo/bpm, energy, valence, acousticness and explicit content can be used to decide whether a song fits a venue, and how pseudocode can turn those rules into a playlist of the length the user asks for.
+
+**Goal:** How effectively can audio characteristics such as tempo, energy, valence and acousticness be used to match popular songs to different venues? // How effectively can an algorithm be used to curate playlists for specific venues using tailored rules?
+
+## About Our Dataset
+
+The project uses a cleaned dataset (`spotify_clean_dataset_v2.csv`) containing 100 songs by roughly 80 different primary artists. For our algorithm, we selected the following input features:
+
+- `bpm`: tempo of the song in beats per minute
+- `energy`: intensity and activity of the song (0–1)
+- `valence`: the song's mood from mellow to upbeat (0–1)
+- `acousticness`: how acoustic the song sounds (0–1)
+- `explicit`: true/false value of whether the song contains explicit content
+- `alltime_rank`: position in the all-time most-streamed ranking (1 = most streamed)
+
+Other columns, such as song title and artist, are used only to display the final playlist. Genre is not used in the rules, because genre is a text label that is not easily definable. The selected audio features describe how a song sounds using clear numeric rules.
+
+The dataset was cleaned before use (missing values, misspelt artist names, attributes we did not require and duplicates were removed), so the algorithm reads it directly.
+
+## Credit
+
+- **Dataset:** Spotify Wrapped 2025 | Top Songs & Artists (Kaggle)
+- **Source:** [https://www.kaggle.com/datasets/alitaqishah/spotify-wrapped-2025-top-songs-and-artists/data](https://www.kaggle.com/datasets/alitaqishah/spotify-wrapped-2025-top-songs-and-artists/data)
+- **Size:** 100 records presented as 3 datasets on the creator's page
+- **Data format:** CSV
+- **Credit:** Syed Ali Taqi
+
+## Algorithm Set-Up + Methodology
+
+### Lines 1–5: Intro
+
+Print a welcome message and read the cleaned CSV file into a list of songs.
+
+### Lines 6–13: User Input
+
+Ask the user to pick a venue (family, gym, café, study or store). If the answer is not one of the five options, print "Unknown venue" and return to the start. Then ask how many songs the playlist should contain.
+
+### Lines 14–29: Venue Rules
+
+Every song is tested against the rule for the chosen venue. Songs that fit are added to a list of matches.
+
+| Venue | Rule |
+|---|---|
+| Family | not explicit, bpm 90–130, valence ≥ 0.5 |
+| Gym | bpm ≥ 115, energy ≥ 0.7, valence ≥ 0.5 |
+| Café | bpm 80–115, valence ≥ 0.5 |
+| Study | not explicit, bpm < 110, energy < 0.5, acousticness > 0.2 |
+| Store | not explicit, alltime_rank ≤ 30 |
+
+### Line 31: Sorting
+
+The matching songs are sorted by `alltime_rank`, lowest number first, so the most-streamed songs come first.
+
+### Lines 33–37: Playlist Generation
+
+Songs are added from the sorted list until the playlist reaches the requested length. No song is added twice, but if the length of the playlist is too short, the playlist may loop/repeat.
+
+### Lines 39–52: Output
+
+- If no songs match, the algorithm prints "No songs matched the criteria".
+- If fewer songs match than requested, the program prints how many matched and suggests changing the venue or criteria.
+- Otherwise, the program prints the venue name as a heading, followed by each title and artist.
+
+After each playlist, the program prints "Enjoy your playlist!" and asks whether the user wants to make another one. The program loops until the answer is "no".

@@ -34,16 +34,20 @@
                 <p>
                     We prioritized clarity and simple error handling over extra features. The algorithm validates the venue choice (stopping with an “Unknown venue” message if the input is invalid), warns the user if they request more than 30 songs with a message “Some songs may repeat” and runs in a loop so users can generate playlists for multiple venues in one session.
                 </p>
+                <p>
+                    Some limitations we quickly ran into were caused by the size of the dataset, as it only contains the most popular 100 songs, some venues have less than 30 matches and most matches often fit under the pop genre, due to the dataset reflecting popular / most-streamed tracks. Whether a song truly suits a predefined venue is subjective, and the rules we set in the algorithm reflect our own judgement of music we have heard in these venues previously. However, business owners may have different criteria for the loudness, acousticness etc of the songs they want in their business, including the option to have copyright-free music. We also did not filter by genre, which could mean that songs from very different styles can appear in the same playlist - this would be down to the venue owner to decide if it is an issue or not.
+                </p>
+                <p>
+                    If there was a possibility to expand this algorithm past this dataset, we would include more expansive data and test alternative thresholds for each venue. In an ideal scenario, we would have the code and data necessary to also allow users to exclude certain genres or artists completely, as well as add more venues and limit the number of songs per artist.
+                </p>
             </article>
             <section class="card">
   <h3>Pseudocode</h3>
   <p>
-    Below is the complete rule-based pseudocode used to filter, rank and assemble
-    playlists from spotify_clean_dataset_v1.csv.
+    Below is the complete rule-based pseudocode used to filter, rank and assemble playlists from spotify_clean_dataset_v2.csv.
   </p>
-
   <pre class="code-block"><code>Print "Welcome! Let's find a playlist that fits your venue!"
-Read spotify_clean_dataset_v1.csv into song_list
+Read spotify_clean_dataset_v2.csv into song_list
 
 Repeat:
   Ask user to pick a venue: a) family b) gym c) café d) study e) store
@@ -93,6 +97,12 @@ Repeat:
   Print "Enjoy your playlist!"
   Ask "Make another playlist? (yes/no)"
 Until answer is "no"</code></pre>
+<p>
+    Each venue has one rule made of simple comparisons (less than, greater than, equal to…) on the bpm, energy, valence, acousticness and explicit values. Every rule sits on its own line inside the if-else-if chain, therefore each condition is clearly tied to its venue. Indentation shows what belongs inside each loop or condition and comments are made with // to explain the purpose of each step. The methodology below groups lines by number.
+</p>
+<p>
+    Lines 1-5 are the introduction where the program prints a welcome message and reads the formed CSV file into a list of songs.<br> Lines 6-13 handle user input; users will pick one of the five venues and say how many songs they want in their respective playlist.<br> Lines 14-29 hold the venue rules where each song in the dataset is tested against the rule of the chosen venue, and songs that fit the respective criteria are added to a song list of matches.<br> Line 31 sorts the matches by the alltime_rank value so the lowest numbers (highest charting) appear first.<br> Lines 33-37 build the playlist by adding the songs from the match list until it reaches the requested length, and no song is added twice.<br> Lines 39-52 finish the algorithm and produce its output: the program prints a message if nothing is matched and reports how many songs were matched if there are fewer than requested; otherwise prints the venue heading followed by each title and artist. After each playlist, the program prints "Enjoy your playlist!" and asks whether the user wants another one, and the loop ends when the answer is "no".
+</p>
 </section>
         </main>
         <footer>

@@ -81,3 +81,12 @@ Songs are added from the sorted list until the playlist reaches the requested le
 - Otherwise, the program prints the venue name as a heading, followed by each title and artist.
 
 After each playlist, the program prints "Enjoy your playlist!" and asks whether the user wants to make another one. The program loops until the answer is "no".
+
+
+## External Files
+
+You can find our shared Google Drive files here:
+[https://drive.google.com/drive/folders/1y17xy9PyxSmlFbHBFO-AsQAnDBpsyQ1n?usp=drive_link](https://drive.google.com/drive/folders/1y17xy9PyxSmlFbHBFO-AsQAnDBpsyQ1n?usp=drive_link)
+
+Our planning can be found here:
+[https://miro.com/app/board/uXjVEFD_lGs=/?share_link_id=23615846055](https://miro.com/app/board/uXjVEFD_lGs=/?share_link_id=23615846055)

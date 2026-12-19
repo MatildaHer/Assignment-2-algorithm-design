@@ -18,18 +18,21 @@
             <article>
                 <h1>Algorithm</h1>
                 <p>
-                    The algorithm for the project is presented in pseudocode. This section explains the design decisions behind the algorithm, how it processes user input and how it handles different situations when generating tailored playlists.
+                    This section explains the design decisions behind our playlist algorithm, how it processes user input and how it handles different situations when generating tailored playlists. The logic is written in pseudocode.
                 </p>
                 <h2>Design process and key decisions</h2>
                 <p>
-                    During our brainstorming phase (see picture below) we defined our core input which is a chosen venue and our desired output which is a tailored playlist of up to the amount of songs the user wishes for. To keep the tool intuitive for businesses that are often busy, we defined five everyday environments (family, gym, cafe, study and store) into predefined audio rules rather than requesting users to enter technical metrics themselves. 
+                    During our brainstorming phase (see picture below) we defined the core input: a venue and the desired output which is a tailored playlist of up to the requested amount of songs. To keep the tool intuitive for busy businesses, we defined five everyday environments (family, gym, cafe, study and store) to predefined audio rules instead of asking the users to enter technical metrics like BPM, energy, valence or acousticness themselves.  
                 </p>
                 <img class="miroboard" src="img/miro%20board%201%20-%20solid.png" alt="projects miro board"/>
                 <p>
-                    In an early draft of the pseudocode, we considered allowing a song to break one audio rule so playlists would always reach full length while keeping explicit as a strict rule. We decided against it because we thought maintaining a consistent atmosphere is more important than forcing extra songs into a list. If fewer songs match than the user asked for, our algorithm outputs the list and a message that says how many songs matched and suggests changing the venue or criteria for more.
+                    In an early draft of the pseudocode, we considered letting songs break one audio rule so playlists would always reach the requested full length while keeping explicit as a strict rule. We decided against it because we thought maintaining a consistent atmosphere is more important than forcing extra songs into a list. If fewer songs match than the user requested, the algorithm still outputs the playlist, informs the user how many songs matched and suggests changing venue or criteria for more options. If no songs match, it prints a clear message instead of an empty list.
                 </p>
                 <p>
-                    We considered sorting total_streams_billions and alltime_rank. We chose alltime_rank as it gives a clear unique position to each individual song, whereas total_streams_billions is a rounded measurement that allows for songs to share the same value, thus leaving their order undecided.<br>To prevent the algorithm from breaking if a user types in a venue that does not exist, we included a check that stops and reminds the user which valid venues they can choose from. 
+                    We also evaluated sorting total_streams_billions versus alltime_rank. We chose alltime_rank because it gives each song a unique position, whereas total_streams_billions is a rounded measurement that allows for songs to share the same value, thus leaving their order undecided. 
+                </p>
+                <p>
+                    We prioritized clarity and simple error handling over extra features. The algorithm validates the venue choice (stopping with an “Unknown venue” message if the input is invalid), warns the user if they request more than 30 songs with a message “Some songs may repeat” and runs in a loop so users can generate playlists for multiple venues in one session.
                 </p>
             </article>
         </main>
